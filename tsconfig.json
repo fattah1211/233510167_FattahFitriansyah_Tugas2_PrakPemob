@@ -33,7 +33,9 @@
   "exclude": [
     "node_modules",
     "babel.config.js",
-    "metro.config.js"
+    "metro.config.js",
+    "dist",
+    "web-build"
   ],
   "extends": "expo/tsconfig.base"
 }
