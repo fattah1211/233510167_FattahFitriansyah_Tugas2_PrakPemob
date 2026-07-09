@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 export const Colors = {
   primary: '#6366F1', 
   primaryLight: '#EEF2FF',
@@ -46,26 +48,41 @@ export const FontSize = {
 } as const;
 
 export const Shadow = {
-  card: {
-    elevation: 4,
-    shadowColor: '#6366F1',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.06,
-    shadowRadius: 16,
-  },
-  header: {
-    elevation: 4,
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-  },
-  floatingTab: {
-    elevation: 10,
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.12,
-    shadowRadius: 20,
-  },
-} as const;
+  card: Platform.select({
+    web: {
+      boxShadow: '0px 6px 16px rgba(99, 102, 241, 0.06)',
+    },
+    default: {
+      elevation: 4,
+      shadowColor: '#6366F1',
+      shadowOffset: { width: 0, height: 6 },
+      shadowOpacity: 0.06,
+      shadowRadius: 16,
+    },
+  }),
+  header: Platform.select({
+    web: {
+      boxShadow: '0px 4px 10px rgba(15, 23, 42, 0.05)',
+    },
+    default: {
+      elevation: 4,
+      shadowColor: '#0F172A',
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.05,
+      shadowRadius: 10,
+    },
+  }),
+  floatingTab: Platform.select({
+    web: {
+      boxShadow: '0px 8px 20px rgba(15, 23, 42, 0.12)',
+    },
+    default: {
+      elevation: 10,
+      shadowColor: '#0F172A',
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.12,
+      shadowRadius: 20,
+    },
+  }),
+};
 

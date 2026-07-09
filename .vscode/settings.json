@@ -3,5 +3,16 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
+  },
+  "javascript.validate.enable": false,
+  "files.watcherExclude": {
+    "**/dist/**": true,
+    "**/web-build/**": true,
+    "**/.expo/**": true
+  },
+  "search.exclude": {
+    "**/dist": true,
+    "**/web-build": true,
+    "**/.expo": true
   }
 }
